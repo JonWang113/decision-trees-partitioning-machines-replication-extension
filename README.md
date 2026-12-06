@@ -3,10 +3,26 @@
 ## Overview:
 This project replicates the methodology proposed by Jean-Samuel Leboeuf, Frédéric LeBlanc, and Mario Marchand in their original study (https://arxiv.org/abs/2010.07374), while extending the analysis to additional datasets.
 
-## Methodology:
-We reproduced the released implementation of Leboeuf et al. [1,2] 
+### Research motivation
+A fully grown decision tree typically overfits, which calls for pruning to remove subtree to improve the model's generalizability in exchange for a small decrease of training accuracy.
 
-##References
+But there are many approaches to cutting the tree. The standard classification and regression tree (**CART**) algorithm uses cost-complexity pruning that selects the optimal number of leaf nodes that minimizes training error + $\alpha$ * leaves. 
+
+## Methodology:
+We reproduced the released implementation of Leboeuf et al. [1,2] on all 19 datasets in the research.
+
+
+## Extension:
+added four addition datasets as a separate case study:
+- Blood Transfusion
+- Banknote
+- Electrical Grid
+- HTRU2
+
+## Results:
+
+
+## References
 [1] Jean-SamuelLeboeuf,FrédéricLeBlanc,andMarioMarchand.Decisiontreesaspartitioningmachinesto
 characterizetheirgeneralizationproperties. InAdvancesinNeural InformationProcessingSystems,
 volume33,2020.URLhttps://proceedings.neurips.cc/paper_files/paper/2020/hash/
