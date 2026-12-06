@@ -12,6 +12,7 @@ But there are many approaches to cutting the tree. The standard classification a
 
 Therefore, Leboeuf et al. (2020) investigates an alternative method rooted in mathematical theories that measures model complexity to guide pruning without.
 
+
 ### Method
 They approached decision trees from perspective of **partitioning data**. Instead of counting how many different classifications a decision tree can reproduce, they examined:
 - How many distinct partitions of the dataset can a particular *tree structure* create?
@@ -118,6 +119,13 @@ Computational Time: Measures the time required to execute the respective decisio
 
 For each dataset, the evaluation metrics were collected across the 25 experimental repetitions and summarized to compare the performance, complexity, and computational efficiency of the different approaches.
 
+### Algorithm Procedure
+1. Install the packages in requirements.txt. On NumPy 2 or later, add np.infty = 
+np.inf first.
+
+2. 19 datasets: run python experiments/main.py, then experiments/scripts/
+process_all_results.py for the paper's Table 1.
+
 ### Replication and Implementation Considerations
 
 Although the original authors' publicly released implementation was used as the foundation for the replication, certain experimental parameters differed from those reported in the original paper.
@@ -152,6 +160,14 @@ We applied the same source code, procedure, and outcome metric as in the replica
 - **Missing Values:** None, if confirmed in your dataset.
 - **Data Handling:** The continuous `stab` column was removed, and the categorical `stabf` column was renamed to `class`. The target labels were encoded as unstable = 0 and stable = 1.
 
+**UCI Banknote Authentication Dataset [5]**
+- **Observations:** 1,372
+- **Features (4):** Variance, skewness, and curtosis of wavelet-transformed images, and entropy of the original image.
+- **Target:** Banknote authenticity (genuine or forged).
+  - Class 0: 762 observations (55.54%)
+  - Class 1: 610 observations (44.46%)
+- **Missing Values:** None.
+- **Data Handling:** The original four numerical features and binary target were retained.
  
   
 - HTRU2 [6]
@@ -206,6 +222,6 @@ https://archive.ics.uci.edu/dataset/176/blood+transfusion+service+center.CCBY4.0
 
 [4] Arzamasov, V. (2018). Electrical Grid Stability Simulated Data  [Dataset]. UCI Machine Learning Repository. https://doi.org/10.24432/C5PG66.
 
-[5]
+[5] Lohweg, V. (2012). Banknote Authentication [Dataset]. UCI Machine Learning Repository. https://doi.org/10.24432/C55P57.
 
 [6]
