@@ -36,13 +36,13 @@ Leboeuf et al. (2020) would compare four models over their test accuracy, tree s
 
 They found that heir proposed algorithm generally performed well compared with the other approaches. 
 
-Original | often perfect training accuracy but show signs of overfitting
+*Original* | often perfect training accuracy but show signs of overfitting
 
-CART | reduce tree complexity but sometimes prune too aggressively, negatively affecting test accuracy
+*CART* | reduce tree complexity but sometimes prune too aggressively, negatively affecting test accuracy
 
-Modified CART | improved mean test accuracy by 1.20% over CART
+*Modified CART* | improved mean test accuracy by 1.20% over CART
 
-Generalization-bounded (ours) | improved mean test accuracy by 2.02% over CART
+*Ours (proposed method)* | improved mean test accuracy by 2.02% over CART
 
 The proposed algorithm was on average 19.5x faster than CART pruning due to not requiring cv. 
 
@@ -130,14 +130,64 @@ The additional datasets and corresponding experiments are discussed separately a
 
 
 ## Extension:
-added four addition datasets as a separate case study:
-- Blood Transfusion
-- Banknote
-- Electrical Grid
-- HTRU2
+We want to test if the performance of proposed method from Leboeuf et al. (2020) holds with datasets not from the original study. 
+
+We applied the same source code, procedure, and outcome metric as in the replication study to four additional datasets as a separate case study:
+
+**UCI Blood Transfusion Service Center Dataset [3]**
+- **Observations:** 748
+- **Features (4):** Months since last donation, number of donations, total blood volume donated, and months since first donation.
+- **Target:** Whether an individual donated blood in March 2007.
+  - Class 1: 178 observations (23.80%)
+  - Class 0: 570 observations (76.20%)
+- **Missing Values:** None.
+- **Data Handling:** Original duplicate observations and feature relationships were retained.
+
+**Electrical Grid Stability Dataset [4]**
+- **Observations:** 10,000
+- **Features (12):** Four reaction-time features (\\(\tau_1\\)–\\(\tau_4\\)), four power-related features (\\(p_1\\)–\\(p_4\\)), and four price-elasticity features (\\(g_1\\)–\\(g_4\\)).
+- **Target:** Grid stability (stable or unstable).
+  - Class 1: Stable
+  - Class 0: Unstable
+- **Missing Values:** None, if confirmed in your dataset.
+- **Data Handling:** The continuous `stab` column was removed, and the categorical `stabf` column was renamed to `class`. The target labels were encoded as unstable = 0 and stable = 1.
+
+ 
+  
+- HTRU2 [6]
+
 
 ## Results:
+Blood Transfusion: CART and Ours shrink to one leaf and predict "no donation" for 
+everyone: 75.14% accuracy, 0% positive recall, 50% balanced accuracy. Ours prunes 
+9.6× faster than CART, so accuracy, tree size and time all reward a model that finds no 
+positives.
 
+Banknote: All four models are within 0.22 points. Ours has the fewest leaves and 
+prunes 38.5× faster than CART. Two paper findings hold (similar accuracy, faster), one 
+ties (M-CART vs CART), and two do not (CART trees are not smaller; mean bound is 
+0.89, not above 1). Pruning buys a smaller tree, not accuracy. 
+
+Electrical Grid Stability: all four method achieved relatively similar test accuracy, ranging from approximately 66% to 68%. The original unpruned tree achieved 67.86% accuracy, while the proposed method achieved the highest accuracy at 68.09%. The proposed method also produced a substantially smaller tree, averaging 3.20 leaves, compared with 40 leaves for the original tree. CART and M-CART achieved slightly lower accuracy and produced similarly small trees, but required considerably more computational time.
+
+## Conclusion: 
+**Does efficiency transfer?**
+Yes — faster mean pruning in all 4 extensions
+
+**Does accuracy improve everywhere?**
+No — Grid is lower; the others are close or equal
+
+**Is the Blood failure unique to Ours?**
+No — CART also predicts only the majority class
+
+**Does imbalance explain the failure?**
+Not established — tasks differ in several ways
+
+### Limitation
+Four binary tasks; overlapping splits; no significance tests; distinct timing environments. Banknote / Grid lack per-sample predictions, so class metrics cover Blood and HTRU2 only.
+
+### Future direction
+Vary one data property at a time; try class-sensitive objectives, without test-set tuning.
 
 ## References
 [1] Jean-SamuelLeboeuf,FrédéricLeBlanc,andMarioMarchand.Decisiontreesaspartitioningmachinesto
@@ -150,5 +200,12 @@ machines.GitHubrepository,n.d.URL
 https://github.com/jsleb333/paper-decision-trees-as-partitioning-machines.Commit
 0f354dac486a9845a9504419e31c84c7eb39507f.
 
+**Datasets**:
 [3] I-ChengYeh.Bloodtransfusionservicecenter,2008.URL
 https://archive.ics.uci.edu/dataset/176/blood+transfusion+service+center.CCBY4.0.
+
+[4] Arzamasov, V. (2018). Electrical Grid Stability Simulated Data  [Dataset]. UCI Machine Learning Repository. https://doi.org/10.24432/C5PG66.
+
+[5]
+
+[6]
