@@ -37,8 +37,11 @@ Leboeuf et al. (2020) would compare four models over their test accuracy, tree s
 They found that heir proposed algorithm generally performed well compared with the other approaches. 
 
 Original | often perfect training accuracy but show signs of overfitting
+
 CART | reduce tree complexity but sometimes prune too aggressively, negatively affecting test accuracy
+
 Modified CART | improved mean test accuracy by 1.20% over CART
+
 Generalization-bounded (ours) | improved mean test accuracy by 2.02% over CART
 
 The proposed algorithm was on average 19.5x faster than CART pruning due to not requiring cv. 
@@ -65,7 +68,65 @@ Specifically, this project aims to:
 Through this replication and extension, the project seeks to assess the reproducibility of the original findings and explore the broader applicability of theoretically motivated decision-tree pruning.
 
 ## Methodology:
-We reproduced the released implementation of Leboeuf et al. [1,2] on all 19 datasets in the research.
+We used the released source code by the original authors to replicate the experiments in Leboeuf et al. [1,2] on all 19 datasets to test the research's reproducibility. 
+
+### Datasets
+The original study evaluated the proposed pruning algorithm across 19 classification datasets obtained from the UCI Machine Learning Repository. 
+
+For the replication, we retained the original datasets to allow for direct comparison with the results reported by Leboeuf et al. (2020).
+
+Additional datasets are introduced separately as part of the extension to the original research.
+
+### Experimental Setup
+Following the experimental design of the original study, each dataset was divided into training and testing subsets, with 75% of observations allocated to training and the remaining 25% reserved for testing.
+
+To account for variability associated with the data partitioning process, the experiments were repeated across 25 random train/test splits for each dataset. The resulting performance metrics were aggregated across these repetitions to evaluate the consistency of each decision-tree approach.
+
+The initial decision trees were grown using the Gini impurity criterion, with a maximum tree size of 40 leaves. The pruning procedures were then applied to the resulting trees according to the respective algorithms.
+
+For CART and M-CART, the pruning parameter was selected using 10-fold cross-validation on the training data. The proposed algorithm instead utilized the generalization bound developed by Leboeuf et al. to guide the pruning process, eliminating the need for cross-validation to select a pruning parameter.
+
+### Models Evaluated
+Four decision-tree approaches were evaluated throughout the experiments:
+
+1. Original (Unpruned Decision Tree)
+
+The initial decision tree without any pruning applied. This serves as a baseline for evaluating the effects of the different pruning techniques.
+
+2. CART (Classification and Regression Trees)
+
+The traditional cost-complexity pruning approach, which balances classification error against tree complexity using a complexity parameter selected through cross-validation.
+
+3. M-CART (Modified CART)
+
+A modification of traditional CART that incorporates a VC-dimension-inspired measure of decision-tree complexity into the cost-complexity pruning procedure.
+
+4. Proposed (Generalization-Bound-Based Pruning)
+
+The pruning algorithm introduced by Leboeuf et al. (2020). Rather than relying on cross-validation, this approach uses a theoretically derived generalization bound to evaluate potential pruning operations and select the resulting tree with the lowest bound.
+
+### Evaluation Metrics
+To assess the performance of the four decision-tree approaches, we used the same three evaluation metrics as the original study.
+
+Test Accuracy: Measures the proportion of correctly classified observations in the testing dataset. This metric evaluates the predictive performance of each model on previously unseen data.
+
+$$Accuracy = \frac{\text{Correct Predictions}}{\text{Total Predictions}}$$
+
+Number of Leaves: Measures the number of terminal nodes in the resulting decision tree as an indication of tree complexity, with fewer leaves generally representing a simpler model.
+
+Computational Time: Measures the time required to execute the respective decision-tree training and pruning procedures. This metric allows for a comparison of the computational efficiency of the four approaches.
+
+For each dataset, the evaluation metrics were collected across the 25 experimental repetitions and summarized to compare the performance, complexity, and computational efficiency of the different approaches.
+
+### Replication and Implementation Considerations
+
+Although the original authors' publicly released implementation was used as the foundation for the replication, certain experimental parameters differed from those reported in the original paper.
+
+In particular, the parameter (r) used in the proposed pruning implementation was set to (2^{-13.1}), compared with (2^{-13.7}) in the original study.
+
+This difference is documented to maintain transparency regarding the experimental setup and to account for potential discrepancies when comparing the replicated results with the original findings.
+
+The additional datasets and corresponding experiments are discussed separately as extensions to the original research.
 
 
 ## Extension:
