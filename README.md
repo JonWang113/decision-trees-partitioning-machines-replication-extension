@@ -153,7 +153,7 @@ We applied the same source code, procedure, and outcome metric as in the replica
 
 **Electrical Grid Stability Dataset [4]**
 - **Observations:** 10,000
-- **Features (12):** Four reaction-time features (\\(\tau_1\\)–\\(\tau_4\\)), four power-related features (\\(p_1\\)–\\(p_4\\)), and four price-elasticity features (\\(g_1\\)–\\(g_4\\)).
+- **Features (12):** Four reaction-time features $((\tau_1)–(\tau_4))$, four power-related features $((p_1)–(p_4))$, and four price-elasticity features $((g_1)–(g_4))$.
 - **Target:** Grid stability (stable or unstable).
   - Class 1: Stable
   - Class 0: Unstable
