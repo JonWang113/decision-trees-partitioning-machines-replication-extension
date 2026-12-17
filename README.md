@@ -27,7 +27,19 @@ They connected this partition function to two established concept in statistical
  
  $$VCdim(T)\in O(N\log(N\ell))$$
 
-From there, they used their complexity results with an existing statistical learning bound to estimate an upper limit on the true classification error. This bound is then used to develop a pruning algorithm that iteratively evaluates potential pruning operations.
+From there, they used their complexity results with an existing statistical learning bound to estimate an upper limit on the true classification error:
+
+$$\epsilon(m,k,d,\delta) \overset{\mathrm{def}}{=} \frac{1}{m}\left(2k + 4\ln\left(\frac{4T_H(2m)}{\delta q_k p_d}\right)\right)$$
+- m: Number of training samples
+- k: Number of classification errors made by the decision tree on the training sample
+- d: Index identifying the hypothesis class $H_d$ approximated with number of leaves 
+- $\delta$: Confidence parameter; controls the probability that the generalization bound fails
+- $\epsilon$: Upper bound on the true risk (expected prediction error) of the tree
+- $T_H(2m)$: Growth function of the hypothesis class H, evaluated at 2m samples; it measures the aximum number of distinct predictions that the class can produce
+- $q_k$: Probability assigned to the error-count index \(k\), according to a chosen probability distribution \(q\).
+- -$p_d$: Probability assigned to the hypothesis-class index \(d\), according to a chosen probability distribution \(p\).
+
+This bound is then used to develop a pruning algorithm that iteratively evaluates potential pruning operations.
 
 At each iteration, the algorithm selects operation that minimizes the generalization bound and retains the resulting tree if the bound does not increase. This process continues until no further pruning operation improves the bound.
 
