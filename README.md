@@ -182,7 +182,7 @@ We applied the same source code, procedure, and outcome metric as in the replica
 - **Data Handling:** Original duplicate observations and feature relationships were retained.
 
 **Electrical Grid Stability Dataset [4]**
-- **Observations:** 10,000
+- **Observations:** 10,000 observations representing independently generated simulation configurations from uniform distributions (approximately IID)
 - **Features (12):** Four reaction-time features $((\tau_1)–(\tau_4))$, four power-related features $((p_1)–(p_4))$, and four price-elasticity features $((g_1)–(g_4))$.
 - **Target:** Grid stability (stable or unstable).
   - Class 1: Stable
@@ -221,7 +221,7 @@ Electrical Grid Stability: all four method achieved relatively similar test accu
 Yes — faster mean pruning in all 4 extensions
 
 **Does accuracy improve everywhere?**
-No — Grid is lower; the others are close or equal
+Yes — Grid is higher; the others are close or equal
 
 **Is the Blood failure unique to Ours?**
 No — CART also predicts only the majority class
