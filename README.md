@@ -29,6 +29,8 @@ They connected this partition function to two established concept in statistical
 
 From there, they used their complexity results with an existing statistical learning bound to estimate an upper limit on the true classification error:
 
+The true risk/classification error $R_D(h) \leq \hat R_S(h) + \epsilon(m,k,d,\delta)$, where $\hat R_S(h)$ is the empirical risk calculated from the training sample, and $\epsilon$ is the regularization term that penalizes uncertainty & model complexity. 
+
 $$\epsilon(m,k,d,\delta) \overset{\mathrm{def}}{=} \frac{1}{m}\left(2k + 4\ln\left(\frac{4T_H(2m)}{\delta q_k p_d}\right)\right)$$
 - m: Number of training samples
 - k: Number of classification errors made by the decision tree on the training sample
@@ -37,11 +39,27 @@ $$\epsilon(m,k,d,\delta) \overset{\mathrm{def}}{=} \frac{1}{m}\left(2k + 4\ln\le
 - $\epsilon$: Upper bound on the true risk (expected prediction error) of the tree
 - $T_H(2m)$: Growth function of the hypothesis class H, evaluated at 2m samples; it measures the aximum number of distinct predictions that the class can produce
 - $q_k$: Probability assigned to the error-count index \(k\), according to a chosen probability distribution \(q\).
-- -$p_d$: Probability assigned to the hypothesis-class index \(d\), according to a chosen probability distribution \(p\).
+- $p_d$: Probability assigned to the hypothesis-class index \(d\), according to a chosen probability distribution \(p\).
 
-This bound is then used to develop a pruning algorithm that iteratively evaluates potential pruning operations.
+This bound is then used to develop a pruning algorithm that iteratively evaluates potential pruning operations. 
 
 At each iteration, the algorithm selects operation that minimizes the generalization bound and retains the resulting tree if the bound does not increase. This process continues until no further pruning operation improves the bound.
+
+There are a few assumptions that has to be met, however, about the dataset for the theoretical bound to be effective:
+
+All features must be numerical, as the generalization analysis relies on counting # of ways a tree can partition observations by comparing their numerical value. Categorical variables, on the other hand, need a different treatment because there are multiple ways to split them. 
+
+The algorithm is also limited to classification problem, and the decision tree uses a binary, single-feature splits. 
+
+These inform our subsequent experiments on applying the algorithm to the datasets not from the original study, namely the datasets must be all numerical variables and a binary class outcome.
+
+There is one more essential assumption about the datasets that we did not meet in our experiments: the data must be **independent and identically distributed (IID)** for the theoretical bound to be effective. The generalization bound is guaranteeing about the performance on unseen data, but the guarantee depends on how the data was generated. 
+
+The IID assumption connects a model's training error to its expected error on unseen data. The true risk $R_D(h)$ is conditioned on the distribution *D*. Independence gives an upper bound on how likely a random variable is to deviate from a central value, in this case the empirical risk from the true risk. Whereas identical distribution ensures training and future observations estimate the same underlying risk. 
+
+Our datasets were not IID, and the algorithm's results will be addressed in their respective section. However, it should be noted that the algorithm can still operate without dataset being IID at the cost of losing the theoretical guarantee. And lack of IID does not necessarily mean the model will predict poorly. 
+
+In fact, the paper found the bound to often be too loose and uninformative. Their error bound often exceeded 1, when the error (probabilistic) would never exceed 1 in the first place. Still, the algorithm will select the tree with a lower bound. 
 
 ### Result
 
